@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="color-scheme" content="dark light">
+<title>谁是卧底 Who Is the Undercover – Multiplayer</title>
+<style>
+:root{--bg:#120d26;--panel:rgba(30,22,62,.96);--text:#f6f3ff;--muted:#bdb3e6;--accent:#ff4f81;--accent-ink:#fff;--gold:#ffd23f;--ok:#4ade80;--danger:#ff5d73;--border:rgba(255,255,255,.15);--field:#1b1440}
+@media (prefers-color-scheme: dark){:root{--bg:#120d26}}
+@media (prefers-color-scheme: light){:root{--bg:#120d26}}
+*{box-sizing:border-box}
+html,body{margin:0;min-block-size:100%;background:radial-gradient(circle at 50% 0%,#3a1f6b,var(--bg) 70%) fixed;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Microsoft JhengHei","PingFang TC",Roboto,sans-serif;-webkit-user-select:none;user-select:none}
+.hidden{display:none!important}
+.wrap{max-inline-size:460px;margin:0 auto;padding:18px 16px 40px;text-align:center}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px;margin-block-end:14px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+h1{margin:6px 0 0;font-size:40px;letter-spacing:4px;color:var(--accent);text-shadow:0 0 20px rgba(255,79,129,.5)}
+.sub{margin:0 0 6px;font-weight:700;letter-spacing:2px;font-size:13px;color:var(--muted)}
+h2{margin:0 0 10px;font-size:21px}
+p{margin:6px 0;color:var(--muted);line-height:1.45}
+label{display:block;text-align:start;font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 2px}
+input,select{inline-size:100%;padding:12px 14px;margin:4px 0;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--text);font-size:17px;text-align:center;-webkit-user-select:text;user-select:text}
+button{inline-size:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid var(--border);background:#2e2366;color:var(--text);font-size:17px;font-weight:700;cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.small{inline-size:auto;padding:8px 14px;font-size:14px;margin:0}
+.or{margin:12px 0 4px;font-size:13px;color:var(--muted)}
+.stepper{display:flex;align-items:center;gap:10px;justify-content:center}
+.stepper button{inline-size:52px;margin:0;font-size:24px;padding:8px}
+.stepper .val{font-size:34px;font-weight:800;min-inline-size:60px;color:var(--gold)}
+.row{display:flex;gap:8px}
+.row input{flex:1}
+.code{font-size:40px;font-weight:800;letter-spacing:8px;color:var(--gold);margin:4px 0}
+.qr{inline-size:min(60vw,220px);block-size:auto;image-rendering:pixelated;background:#fff;border-radius:12px;padding:6px;margin:6px auto;display:block}
+.link{font-size:12px;word-break:break-all;color:#9fd8ff}
+.warn{color:var(--danger);font-size:13px}
+.count{font-size:22px;font-weight:800;margin:6px 0}
+.count.full{color:var(--ok)}
+ol.plist{list-style:none;padding:0;margin:10px 0;text-align:start}
+.plist li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:9px;background:rgba(255,255,255,.06);margin-block-end:5px;font-weight:600}
+.plist .num{inline-size:26px;block-size:26px;border-radius:50%;background:#4b3a99;display:grid;place-items:center;font-size:13px;flex:none}
+.plist .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plist .tag{font-size:13px;font-weight:800}
+.plist li.uc{background:rgba(255,79,129,.22);border:1px solid var(--accent)}
+.plist li.first .num{background:var(--gold);color:#3a2a00}
+.card{position:relative;margin:8px auto;inline-size:min(80vw,300px);aspect-ratio:3/4;perspective:1000px;cursor:pointer}
+.card .inner{position:absolute;inset:0;transition:transform .5s;transform-style:preserve-3d}
+.card.open .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;border:3px solid rgba(255,255,255,.25)}
+.back{background:repeating-linear-gradient(45deg,#5b2bd1 0 14px,#4a20b3 14px 28px);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.back .q{font-size:80px;font-weight:900;color:rgba(255,255,255,.9)}
+.back .t{font-size:16px;font-weight:700;margin-block-start:8px}
+.front{background:linear-gradient(160deg,#fff7e6,#ffe1b3);color:#3a2200;transform:rotateY(180deg);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.front .lbl{font-size:14px;font-weight:700;opacity:.7}
+.front .word{font-size:clamp(34px,12vw,58px);font-weight:900;margin:10px 0;word-break:break-word}
+.front .t{font-size:13px;opacity:.7}
+.info{font-size:15px;color:var(--text);margin:8px 0}
+.first{color:var(--gold);font-weight:800}
+.result{font-size:20px;font-weight:800;margin:6px 0}
+#toast{position:fixed;inset-block-end:18px;inset-inline-start:50%;transform:translateX(-50%);background:rgba(10,8,30,.9);border:1px solid var(--border);padding:8px 16px;border-radius:20px;font-size:14px;transition:opacity .3s;opacity:0;pointer-events:none}
+#toast.on{opacity:1}
+.help{font-size:13px}
+.plist li.click{cursor:pointer}
+.plist li.click:hover{outline:2px solid var(--gold)}
+.plist li.out{opacity:.55}
+.plist li.out .nm{text-decoration:line-through}
+.plist .role{font-size:12px;font-weight:800;padding:3px 8px;border-radius:12px;background:#334;white-space:nowrap}
+.plist .role.civ{background:#1f6b45}
+.plist .role.spy{background:var(--accent)}
+.plist .off{font-size:12px;color:var(--danger);font-weight:800;white-space:nowrap}
+.plist .kick{inline-size:30px;block-size:30px;padding:0;margin:0;border-radius:50%;font-size:15px;background:#5a1d33;flex:none}
+.win{font-size:22px;font-weight:900;margin:8px 0;padding:10px;border-radius:12px}
+.win.civil{background:#1f6b45}
+.win.spy{background:var(--accent)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:9;padding:16px}
+.modal .box{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;inline-size:min(92vw,360px);text-align:center}
+.bigrole{font-size:40px;font-weight:900;margin:8px 0}
+.lobbyStep{margin:6px 0}
+.legend{font-size:13px;text-align:start;margin:4px 0 0;padding-inline-start:18px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>谁是卧底</h1>
+  <p class="sub">WHO IS THE UNDERCOVER</p>
+
+  <!-- MENU -->
+  <section id="menu" class="panel">
+    <p id="menuHint" class="help"></p>
+    <input id="name" maxlength="14" placeholder="你的名字 Your name" autocomplete="off">
+    <div id="joinBox">
+      <input id="code" maxlength="6" placeholder="房间号 Room code" autocomplete="off">
+      <button id="joinBtn">加入游戏 Join game</button>
+      <div class="or">— 或者当主持人 or be the host —</div>
+    </div>
+    <label>玩家人数 Number of players (including you)</label>
+    <div class="stepper"><button id="nMinus" aria-label="fewer players">−</button><div class="val" id="nVal">5</div><button id="nPlus" aria-label="more players">+</button></div>
+    <label>卧底人数 Number of undercovers</label>
+    <div class="stepper"><button id="uMinus" aria-label="fewer undercovers">−</button><div class="val" id="uVal">1</div><button id="uPlus" aria-label="more undercovers">+</button></div>
+    <label>词语 Words</label>
+    <select id="wordMode">
+      <option value="random">随机词语 Random word pair</option>
+      <option value="custom">自己出题 Type my own words</option>
+    </select>
+    <div id="customBox" class="hidden">
+      <div class="row"><input id="wCivil" maxlength="12" placeholder="平民词 e.g. 豆浆"><input id="wSpy" maxlength="12" placeholder="卧底词 e.g. 牛奶"></div>
+      <p class="help">The host will also get a card, so if you type the words yourself, you'll know them. Use "Random" if the host wants to play too.</p>
+    </div>
+    <button id="hostBtn" class="primary">开房间 Host a new game</button>
+  </section>
+
+  <section id="connecting" class="panel hidden">
+    <h2 id="connText">Connecting…</h2>
+    <p>This usually takes a few seconds.</p>
+  </section>
+
+  <!-- HOST LOBBY -->
+  <section id="lobby" class="panel hidden">
+    <h2>扫码加入 Scan to join</h2>
+    <img id="qrImg" class="qr" alt="QR code to join this game">
+    <div class="code" id="roomCode">-----</div>
+    <div class="link" id="joinLink"></div>
+    <p id="fileWarn" class="warn hidden">You opened this file from your computer, so phones cannot use this QR code. Publish it to GitHub Pages first (see README).</p>
+    <button id="copyBtn" class="small">Copy invite link</button>
+    <div class="stepper lobbyStep"><button id="lMinus" aria-label="fewer players">−</button><div class="count" id="countTxt">1 / 5</div><button id="lPlus" aria-label="more players">+</button></div>
+    <p class="help">Tap ✕ to remove a player who left (e.g. 🔴 离线 offline).</p>
+    <ol class="plist" id="lobbyList"></ol>
+    <button id="dealBtn" class="primary" disabled>发牌 Deal cards</button>
+    <p class="help" id="dealHint"></p>
+  </section>
+
+  <!-- PLAYER WAIT -->
+  <section id="wait" class="panel hidden">
+    <h2>已加入! You're in 🎉</h2>
+    <p>Waiting for the host to deal the cards…</p>
+    <div class="count" id="waitCount"></div>
+    <ol class="plist" id="waitList"></ol>
+  </section>
+
+  <!-- CARD (everyone) -->
+  <section id="cardView" class="hidden">
+    <div class="panel">
+      <div class="info" id="roundInfo"></div>
+      <div class="card" id="card">
+        <div class="inner">
+          <div class="face back"><div class="q">?</div><div class="t">点我看牌 Tap to see your word</div></div>
+          <div class="face front"><div class="lbl">你的词语 Your word</div><div class="word" id="word">—</div><div class="t">点一下盖起来 Tap to hide</div></div>
+        </div>
+      </div>
+      <p class="help">Don't let anyone see your screen! 别给别人看!</p>
+      <div class="info" id="firstInfo"></div>
+    </div>
+    <div class="panel">
+      <h2 id="resultTitle">玩家 Players</h2>
+      <div class="win hidden" id="winBanner"></div>
+      <p class="help hidden" id="voteHint">主持人: 点玩家名字 → 投票出局并显示身份。 Host: tap a player to vote them out and show if they are 平民 or 卧底. ✕ removes a player who left.</p>
+      <div class="result hidden" id="resultWords"></div>
+      <ol class="plist" id="cardList"></ol>
+      <div id="hostCtl" class="hidden">
+        <button id="revealBtn">公布答案 Reveal who is undercover</button>
+        <button id="againBtn" class="primary">再来一局 Deal a new round</button>
+        <button id="backBtn">回到大厅 Back to lobby (change players)</button>
+      </div>
+      <p id="waitHost" class="help hidden">The host will reveal the answer when the round ends.</p>
+    </div>
+  </section>
+
+  <section id="error" class="panel hidden">
+    <h2>Oops</h2>
+    <p id="errorText"></p>
+    <button id="homeBtn" class="primary">Back to start</button>
+  </section>
+
+  <section class="panel help" id="rules">
+    <h2>怎么玩 How to play</h2>
+    <ol class="legend">
+      <li>Everyone gets a secret word. Most players get the same word. The undercover (卧底) gets a similar but different word.</li>
+      <li>Take turns describing your word in one sentence, without saying it.</li>
+      <li>After each round, vote out who you think is the undercover.</li>
+      <li>Civilians win if they catch the undercover. The undercover wins by surviving to the last 2–3 players.</li>
+    </ol>
+    <p class="help">Tip: the undercover doesn't know they're the undercover!</p>
+  </section>
+</div>
+<div id="modal" class="modal hidden"><div class="box">
+  <div id="mBody"></div>
+  <button id="mOk" class="primary">确定 Confirm</button>
+  <button id="mCancel">取消 Cancel</button>
+</div></div>
+<div id="toast"></div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+(() => {
+'use strict';
+const MINP = 3, MAXP = 12, PREFIX = 'undercover-tgt-v1-';
+const PAIRS = [
+  ['豆浆','牛奶'],['珍珠奶茶','椰果奶茶'],['饺子','包子'],['火锅','麻辣烫'],['薯条','薯片'],['西瓜','哈密瓜'],
+  ['咖啡','奶茶'],['可乐','雪碧'],['蛋糕','面包'],['汉堡','三明治'],['臭豆腐','豆腐花'],['蚵仔煎','葱油饼'],
+  ['卤肉饭','鸡肉饭'],['小笼包','汤包'],['凤梨酥','太阳饼'],['芒果冰','红豆冰'],['鸡排','盐酥鸡'],['米粉','冬粉'],
+  ['眼镜','墨镜'],['口红','唇膏'],['牙刷','牙膏'],['枕头','抱枕'],['手机','平板'],['耳机','音响'],
+  ['电梯','楼梯'],['雨伞','雨衣'],['拖鞋','凉鞋'],['围巾','领带'],['钢琴','吉他'],['足球','篮球'],
+  ['老师','教授'],['医生','护士'],['警察','保安'],['厨师','服务员'],['新郎','伴郎'],['老板','经理'],
+  ['猫','老虎'],['狗','狼'],['蝴蝶','蜜蜂'],['企鹅','鸭子'],['熊猫','考拉'],['兔子','仓鼠'],
+  ['周杰伦','林俊杰'],['孙悟空','猪八戒'],['哈利波特','魔戒'],['微信','LINE'],['夜市','菜市场'],['飞机','直升机'],
+  ['婚礼','生日派对'],['情人节','七夕'],['春节','中秋节'],['太阳','月亮'],['海边','游泳池'],['电影院','KTV']
+];
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const roomParam = (params.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+let role = null, dead = false, peer = null, myId = null, roomCode = '', hostConn = null;
+let target = 5, nUC = 1;
+const players = new Map();       // host only: id -> {id,name,conn}
+let roundNo = 0, lastPairIdx = -1, lastResult = null;
+let view = { list: [], target: 5 };
+
+// ---------- UI helpers ----------
+const PANELS = ['menu', 'connecting', 'lobby', 'wait', 'cardView', 'error'];
+function show(id) { PANELS.forEach(p => $(p).classList.toggle('hidden', p !== id)); $('rules').classList.toggle('hidden', id === 'cardView'); }
+function showError(msg) { dead = true; $('errorText').textContent = msg; show('error'); }
+let toastTimer = 0;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2500); }
+function getName() { const n = ($('name').value || '').trim().slice(0, 14) || 'Player'; try { localStorage.setItem('uc_name', n); } catch (_) {} return n; }
+function randCode() { const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 5; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
+function joinUrl() { return location.origin + location.pathname + '?room=' + roomCode; }
+function libsOk() { if (typeof Peer === 'undefined') { showError('Could not load the multiplayer library. Check your internet connection and reload the page.'); return false; } return true; }
+function fillList(el, list, opts) {
+  opts = opts || {}; el.textContent = '';
+  list.forEach((p, i) => {
+    const li = document.createElement('li');
+    if (opts.uc && opts.uc.includes(p.id)) li.className = 'uc';
+    if (opts.first === p.id) li.classList.add('first');
+    const num = document.createElement('span'); num.className = 'num'; num.textContent = i + 1;
+    const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = p.name + (p.id === myId ? ' (你 you)' : '') + (p.id === 'host' ? ' ⭐' : '');
+    li.append(num, nm);
+    if (opts.words) { const tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = (opts.uc.includes(p.id) ? '🕵️ ' : '') + opts.words[p.id]; li.append(tg); }
+    el.append(li);
+  });
+}
+
+// ---------- menu ----------
+try { $('name').value = localStorage.getItem('uc_name') || ''; } catch (_) {}
+function maxUC() { return Math.max(1, Math.floor((target - 1) / 2)); }
+function renderSteppers() { nUC = clamp(nUC, 1, maxUC()); $('nVal').textContent = target; $('uVal').textContent = nUC; }
+$('nMinus').onclick = () => { target = clamp(target - 1, MINP, MAXP); renderSteppers(); };
+$('nPlus').onclick = () => { target = clamp(target + 1, MINP, MAXP); renderSteppers(); };
+$('uMinus').onclick = () => { nUC = clamp(nUC - 1, 1, maxUC()); renderSteppers(); };
+$('uPlus').onclick = () => { nUC = clamp(nUC + 1, 1, maxUC()); renderSteppers(); };
+$('wordMode').onchange = () => $('customBox').classList.toggle('hidden', $('wordMode').value !== 'custom');
+renderSteppers();
+if (roomParam) {
+  $('code').value = roomParam;
+  $('menuHint').textContent = '你被邀请加入房间 ' + roomParam + '。输入名字然后按 Join game。 You were invited to room ' + roomParam + '.';
+  $('joinBtn').classList.add('primary'); $('hostBtn').classList.remove('primary');
+}
+$('joinBtn').onclick = () => {
+  const c = $('code').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (c.length < 4) { $('code').focus(); return; }
+  if (libsOk()) joinGame(c);
+};
+$('hostBtn').onclick = () => {
+  if ($('wordMode').value === 'custom' && (!$('wCivil').value.trim() || !$('wSpy').value.trim() || $('wCivil').value.trim() === $('wSpy').value.trim())) { toast('请输入两个不同的词 Type two different words'); return; }
+  if (libsOk()) hostGame();
+};
+$('homeBtn').onclick = () => { location.href = location.origin + location.pathname; };
+$('copyBtn').onclick = () => { const u = joinUrl(); if (navigator.clipboard) navigator.clipboard.writeText(u).then(() => toast('Invite link copied'), () => toast(u)); else toast(u); };
+$('card').onclick = () => $('card').classList.toggle('open');
+
+// ---------- modal ----------
+let mAction = null;
+function modal(nodes, okText, action, cancelText) {
+  const b = $('mBody'); b.textContent = ''; nodes.forEach(n => b.append(n));
+  $('mOk').textContent = okText; $('mOk').classList.toggle('hidden', !action);
+  $('mCancel').textContent = cancelText || '取消 Cancel';
+  mAction = action; $('modal').classList.remove('hidden');
+}
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+$('mOk').onclick = () => { $('modal').classList.add('hidden'); const a = mAction; mAction = null; if (a) a(); };
+$('mCancel').onclick = () => { $('modal').classList.add('hidden'); mAction = null; };
+
+// ---------- player list ----------
+function nameOf(p, i) { return (p.name && p.name.trim()) || ('玩家 Player ' + (i + 1)); }
+function renderList(ul, list, o) {
+  o = o || {}; ul.textContent = '';
+  list.forEach((p, i) => {
+    const li = el('li');
+    const out = o.out && o.out[p.id];
+    if (out) li.classList.add('out');
+    if (o.uc && o.uc.includes(p.id)) li.classList.add('uc');
+    if (o.first === p.id) li.classList.add('first');
+    li.append(el('span', 'num', i + 1));
+    li.append(el('span', 'nm', nameOf(p, i) + (p.id === myId ? ' (你 you)' : '') + (p.id === 'host' ? ' ⭐' : '')));
+    if (o.offline && o.offline(p.id)) li.append(el('span', 'off', '🔴 离线'));
+    if (o.words) li.append(el('span', 'tag', (o.uc.includes(p.id) ? '🕵️ ' : '') + o.words[p.id]));
+    else if (out) li.append(el('span', 'role ' + (out === 'spy' ? 'spy' : 'civ'), out === 'spy' ? '🕵️ 卧底 出局' : '👤 平民 出局'));
+    if (o.onKick && p.id !== 'host') {
+      const k = el('button', 'kick', '✕'); k.setAttribute('aria-label', 'remove player');
+      k.onclick = e => { e.stopPropagation(); o.onKick(p); };
+      li.append(k);
+    }
+    if (o.onPick && !out) { li.classList.add('click'); li.onclick = () => o.onPick(p, i); }
+    ul.append(li);
+  });
+}
+
+// ---------- HOST ----------
+let inRound = false, rv = null, secret = null;
+function hostGame() {
+  role = 'host'; roomCode = randCode();
+  $('connText').textContent = 'Creating your room…'; show('connecting');
+  peer = new Peer(PREFIX + roomCode);
+  peer.on('open', () => {
+    myId = 'host';
+    if (!players.has('host')) players.set('host', { id: 'host', name: getName(), conn: null, seen: Date.now() });
+    setupInvite(); show('lobby'); hostRefresh();
+    setInterval(() => { players.get('host').seen = Date.now(); hostRefresh(true); }, 2000);
+  });
+  peer.on('connection', conn => {
+    conn.on('data', d => onHostData(conn, d));
+    const drop = () => { const p = players.get(conn.peer); if (p) p.seen = 0; hostRefresh(); };
+    conn.on('close', drop); conn.on('error', drop);
+  });
+  peer.on('disconnected', () => { try { peer.reconnect(); } catch (_) {} });
+  peer.on('error', e => {
+    if (e.type === 'unavailable-id') { peer.destroy(); hostGame(); return; }
+    if (myId) { if (e.type !== 'peer-unavailable') toast('Network hiccup: ' + e.type); return; }
+    showError('Could not create a room (' + e.type + '). Check your internet connection and try again.');
+  });
+}
+function setupInvite() {
+  const url = joinUrl(); let src = '';
+  try { const qr = qrcode(0, 'M'); qr.addData(url); qr.make(); src = qr.createDataURL(8, 2); } catch (_) {}
+  if (src) $('qrImg').src = src; else $('qrImg').classList.add('hidden');
+  $('roomCode').textContent = roomCode; $('joinLink').textContent = url;
+  $('fileWarn').classList.toggle('hidden', location.protocol !== 'file:');
+}
+const isOffline = id => { const p = players.get(id); return !p || (id !== 'host' && Date.now() - (p.seen || 0) > 10000); };
+function onHostData(conn, d) {
+  if (!d || typeof d !== 'object') return;
+  const p = players.get(conn.peer);
+  if (p) p.seen = Date.now();
+  if (d.t === 'join') {
+    if (p) return;
+    if (players.size >= target) { conn.send({ t: 'full', n: target }); setTimeout(() => conn.close(), 500); return; }
+    const name = String(d.name || '').trim().slice(0, 14) || 'Player';
+    players.set(conn.peer, { id: conn.peer, name, conn, seen: Date.now() });
+    conn.send({ t: 'welcome', id: conn.peer });
+    toast(name + ' joined');
+    hostRefresh();
+  }
+}
+function pubList() { return [...players.values()].map(p => ({ id: p.id, name: p.name })); }
+function broadcast(m) { for (const p of players.values()) if (p.conn && p.conn.open) { try { p.conn.send(m); } catch (_) {} } }
+let lastKey = '';
+function hostRefresh(quiet) {
+  const list = pubList(), n = list.length, full = n === target;
+  const key = list.map(p => p.id + p.name + isOffline(p.id)).join('|') + target + inRound;
+  if (quiet && key === lastKey) return;
+  lastKey = key;
+  $('countTxt').textContent = n + ' / ' + target + (full ? ' ✓' : '');
+  $('countTxt').classList.toggle('full', full);
+  renderList($('lobbyList'), list, { offline: isOffline, onKick: kickAsk });
+  $('dealBtn').disabled = !full;
+  $('dealHint').textContent = full ? '人齐了! Everyone is here. Tap 发牌 Deal cards.' : '等待 ' + (target - n) + ' 位玩家加入… Waiting for ' + (target - n) + ' more player(s).';
+  if (!inRound) broadcast({ t: 'lobby', list, n: target });
+  else renderRound(rv);
+}
+function kickAsk(p) {
+  modal([el('h2', null, '移除玩家? Remove player?'), el('p', null, p.name + ' will be removed from the room.')], '移除 Remove', () => kick(p.id));
+}
+function kick(id) {
+  const p = players.get(id); if (!p) return;
+  if (p.conn) { try { p.conn.send({ t: 'kicked' }); } catch (_) {} setTimeout(() => { try { p.conn.close(); } catch (_) {} }, 300); }
+  players.delete(id);
+  if (target > MINP && players.size < target && !inRound) {} // keep target so a new player can take the slot
+  if (inRound && rv) {
+    rv.list = rv.list.filter(x => x.id !== id);
+    delete rv.out[id];
+    if (secret) secret.uc = secret.uc.filter(x => x !== id);
+    if (rv.first === id && rv.list.length) rv.first = rv.list[0].id;
+    checkWin(); pushRound();
+  }
+  toast(p.name + ' removed');
+  hostRefresh();
+}
+$('lMinus').onclick = () => { target = clamp(Math.max(target - 1, players.size), MINP, MAXP); nUC = clamp(nUC, 1, maxUC()); renderSteppers(); hostRefresh(); };
+$('lPlus').onclick = () => { target = clamp(target + 1, MINP, MAXP); renderSteppers(); hostRefresh(); };
+
+function deal() {
+  const list = pubList(); if (list.length < MINP) { toast('至少 ' + MINP + ' 位玩家 Need at least ' + MINP + ' players'); return; }
+  let civil, spy;
+  if ($('wordMode').value === 'custom') { civil = $('wCivil').value.trim(); spy = $('wSpy').value.trim(); }
+  else {
+    let i; do { i = Math.floor(Math.random() * PAIRS.length); } while (i === lastPairIdx && PAIRS.length > 1);
+    lastPairIdx = i; [civil, spy] = PAIRS[i];
+    if (Math.random() < 0.5) [civil, spy] = [spy, civil];
+  }
+  const ids = shuffle(list.map(p => p.id));
+  const uc = ids.slice(0, clamp(nUC, 1, Math.max(1, Math.floor((list.length - 1) / 2))));
+  const words = {}; list.forEach(p => { words[p.id] = uc.includes(p.id) ? spy : civil; });
+  roundNo++; inRound = true;
+  secret = { civil, spy, uc, words };
+  rv = { round: roundNo, list, first: list[Math.floor(Math.random() * list.length)].id, out: {}, win: null, reveal: null };
+  for (const p of players.values()) {
+    const m = { t: 'card', word: words[p.id], rv };
+    if (p.id === 'host') onCard(m); else if (p.conn && p.conn.open) p.conn.send(m);
+  }
+}
+function pushRound() { broadcast({ t: 'rv', rv }); renderRound(rv); }
+function checkWin() {
+  if (!rv || rv.win) return;
+  const alive = rv.list.filter(p => !rv.out[p.id]);
+  const spies = alive.filter(p => secret.uc.includes(p.id)).length, civs = alive.length - spies;
+  if (spies === 0) rv.win = 'civil';
+  else if (civs <= spies) rv.win = 'spy';
+  if (rv.win) rv.reveal = secret;
+}
+function voteAsk(p, i) {
+  if (rv.win) return;
+  modal([el('h2', null, '投票出局? Vote out?'), el('p', null, nameOf(p, i) + ' — show everyone if they are 平民 or 卧底?')], '确定出局 Vote out', () => {
+    const r = secret.uc.includes(p.id) ? 'spy' : 'civil';
+    rv.out[p.id] = r; checkWin(); pushRound();
+    const box = [el('p', null, nameOf(p, i) + ' 是 is'), el('div', 'bigrole', r === 'spy' ? '🕵️ 卧底!' : '👤 平民')];
+    box.push(el('p', null, r === 'spy' ? 'Undercover caught!' : 'Just a civilian…'));
+    if (rv.win) box.push(el('div', 'win ' + rv.win, rv.win === 'civil' ? '🎉 平民胜利 Civilians win!' : '🕵️ 卧底胜利 Undercover wins!'));
+    modal(box, '', null, 'OK');
+  });
+}
+$('dealBtn').onclick = deal;
+$('againBtn').onclick = deal;
+$('revealBtn').onclick = () => { if (!rv) return; rv.reveal = secret; pushRound(); };
+$('backBtn').onclick = () => { inRound = false; rv = null; show('lobby'); lastKey = ''; hostRefresh(); };
+
+// ---------- CLIENT ----------
+function joinGame(code) {
+  role = 'client'; roomCode = code;
+  $('connText').textContent = 'Joining room ' + code + '…'; show('connecting');
+  peer = new Peer();
+  const timeout = setTimeout(() => { if (!hostConn || !hostConn.open) showError('Could not reach the host. Make sure the host still has the game open. Some office or school Wi-Fi blocks direct connections — try mobile data.'); }, 15000);
+  peer.on('open', () => {
+    hostConn = peer.connect(PREFIX + code, { reliable: true });
+    hostConn.on('open', () => {
+      clearTimeout(timeout); hostConn.send({ t: 'join', name: getName() }); show('wait');
+      setInterval(() => { if (hostConn.open) { try { hostConn.send({ t: 'ping' }); } catch (_) {} } }, 3000);
+    });
+    hostConn.on('data', onClientData);
+    hostConn.on('close', () => { if (!dead) showError('The host has left the game.'); });
+  });
+  peer.on('error', e => {
+    clearTimeout(timeout);
+    if (e.type === 'peer-unavailable') showError('Room ' + code + ' was not found. Check the code, or ask the host to show the QR code again.');
+    else if (!hostConn || !hostConn.open) showError('Connection problem (' + e.type + '). Please try again.');
+    else toast('Network hiccup: ' + e.type);
+  });
+}
+function onClientData(d) {
+  if (!d || typeof d !== 'object') return;
+  if (d.t === 'welcome') myId = d.id;
+  else if (d.t === 'full') showError('这个房间已经满了 This room is full (' + d.n + ' players).');
+  else if (d.t === 'kicked') showError('你被主持人移出房间了。You were removed from the room by the host. Scan the QR code again to rejoin.');
+  else if (d.t === 'lobby') { show('wait'); $('waitCount').textContent = d.list.length + ' / ' + d.n; renderList($('waitList'), d.list); }
+  else if (d.t === 'card') onCard(d);
+  else if (d.t === 'rv') { const was = rv; rv = d.rv; renderRound(rv); announce(was, rv); }
+}
+function announce(was, now) {
+  if (!was || !now) return;
+  for (const id of Object.keys(now.out)) if (!was.out[id]) {
+    const i = now.list.findIndex(p => p.id === id), p = now.list[i]; if (!p) continue;
+    const r = now.out[id];
+    const box = [el('p', null, nameOf(p, i) + (id === myId ? ' (你 you)' : '') + ' 被投票出局 was voted out'), el('div', 'bigrole', r === 'spy' ? '🕵️ 卧底!' : '👤 平民')];
+    if (now.win) box.push(el('div', 'win ' + now.win, now.win === 'civil' ? '🎉 平民胜利 Civilians win!' : '🕵️ 卧底胜利 Undercover wins!'));
+    modal(box, '', null, 'OK');
+  }
+}
+
+// ---------- card view (everyone) ----------
+function onCard(m) {
+  $('modal').classList.add('hidden');
+  $('card').classList.remove('open');
+  $('word').textContent = m.word;
+  rv = m.rv; renderRound(rv);
+  show('cardView');
+  try { navigator.vibrate && navigator.vibrate(80); } catch (_) {}
+}
+function renderRound(v) {
+  if (!v) return;
+  $('roundInfo').textContent = '第 ' + v.round + ' 局 · Round ' + v.round + ' · ' + v.list.length + ' players';
+  const fi = v.list.findIndex(p => p.id === v.first), f = v.list[fi];
+  $('firstInfo').textContent = '';
+  if (f) $('firstInfo').append(el('span', 'first', '🎤 ' + nameOf(f, fi) + (v.first === myId ? ' (你 you)' : '') + ' 先开始描述 starts describing first'));
+  const isHost = role === 'host';
+  const wb = $('winBanner');
+  wb.classList.toggle('hidden', !v.win);
+  if (v.win) { wb.className = 'win ' + v.win; wb.textContent = v.win === 'civil' ? '🎉 平民胜利 Civilians win!' : '🕵️ 卧底胜利 Undercover wins!'; }
+  $('voteHint').classList.toggle('hidden', !isHost || !!v.win || !!v.reveal);
+  const r = $('resultWords');
+  if (v.reveal) {
+    $('resultTitle').textContent = '答案 The answer';
+    r.classList.remove('hidden');
+    r.textContent = '平民 Civilians: ' + v.reveal.civil + '   ·   🕵️ 卧底 Undercover: ' + v.reveal.spy;
+    renderList($('cardList'), v.list, { uc: v.reveal.uc, words: v.reveal.words, out: v.out, onKick: isHost ? kickAsk : null, offline: isHost ? isOffline : null });
+  } else {
+    $('resultTitle').textContent = '玩家 Players (speaking order)';
+    r.classList.add('hidden');
+    const ordered = fi >= 0 ? v.list.slice(fi).concat(v.list.slice(0, fi)) : v.list;
+    renderList($('cardList'), ordered, { first: v.first, out: v.out,
+      onPick: isHost && !v.win ? voteAsk : null, onKick: isHost ? kickAsk : null, offline: isHost ? isOffline : null });
+  }
+  $('hostCtl').classList.toggle('hidden', !isHost);
+  $('revealBtn').classList.toggle('hidden', !!v.reveal);
+  $('waitHost').classList.toggle('hidden', isHost || !!v.reveal);
+}
+})();
+</script>
+</body>
+</html>
